@@ -1,0 +1,23 @@
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    background: #3b4cca;
+    color: white;
+}
+
+.header-usuario {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn-logout {
+    background: white;
+    color: #3b4cca;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.35rem 0.9rem;
+    font-weight: bold;
+}
