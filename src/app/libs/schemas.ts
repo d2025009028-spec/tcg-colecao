@@ -1,4 +1,3 @@
-
 import { z } from 'zod';
 
 const campoUsuario = z.string().trim().min(1, 'Informe o usuário');
@@ -27,6 +26,21 @@ export const CadastroSchema = z
         message: 'As senhas não conferem',
         path: ['confirmaSenha'],
     });
+
+// schema da carta (serve pro adicionar e pro editar)
+// nome, imagem e raridade vêm da API, então aqui só entra o que a pessoa digita
+export const CartaSchema = z.object({
+    quantidade: z.number()
+        .int('A quantidade tem que ser um número inteiro')
+        .min(1, 'A quantidade mínima é 1')
+        .max(999, 'A quantidade máxima é 999'),
+    pais: z.string().min(1, 'Escolha o país da carta'),
+    precoPago: z.number().min(0, 'O preço não pode ser negativo'),
+    foil: z.boolean(),
+    estado: z.string().min(1, 'Escolha o estado da carta'),
+});
+
+export type CartaDados = z.infer<typeof CartaSchema>;
 
 export type LoginDados = z.infer<typeof LoginSchema>;
 export type CadastroDados = z.infer<typeof CadastroSchema>;
