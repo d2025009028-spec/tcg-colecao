@@ -261,3 +261,12 @@ a.carta-card:hover {
     color: #c62828;
     font-weight: 600;
 }
+
+.carta-form [aria-invalid="true"] {
+    border-color: #c0392b;
+}
+
+.campo-erro {
+    color: #c0392b;
+    font-size: 0.85rem;
+}

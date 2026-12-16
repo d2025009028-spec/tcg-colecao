@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
-import { CartaSchema } from '@/app/libs/schemas';
+import { CartaSchema, errosPorCampo } from '@/app/libs/schemas';
 import { adicionarCarta, atualizarCarta } from '@/app/libs/cartas';
 import { ESTADOS, PAISES } from '@/app/libs/opcoes-carta';
 import { CartaColecao, Resposta } from '@/app/libs/tipos';
@@ -29,14 +29,10 @@ export default function CartaForm({ cartaId, carta, busca, foilDisponivel }: Pro
     const [estado, setEstado] = useState(carta?.estado ?? '');
     const [foil, setFoil] = useState(carta?.foil ?? false);
     const [enviando, setEnviando] = useState(false);
+    const [erros, setErros] = useState<Record<string, string>>({});
 
     async function handleSubmit(e: React.SyntheticEvent) {
         e.preventDefault();
-
-        if (precoPago === '') {
-            toast.error('Informe o preço pago (coloca 0 se ganhou a carta)');
-            return;
-        }
 
         const dados = {
             quantidade,
@@ -48,8 +44,12 @@ export default function CartaForm({ cartaId, carta, busca, foilDisponivel }: Pro
 
         // valida aqui no navegador primeiro
         const result = CartaSchema.safeParse(dados);
-        if (!result.success) {
-            toast.error(result.error.issues[0].message);
+        const novosErros: Record<string, string> = result.success ? {} : errosPorCampo(result.error);
+        if (precoPago === '') {
+            novosErros.precoPago = 'Informe o preço pago (coloca 0 se ganhou a carta)';
+        }
+        setErros(novosErros);
+        if (Object.keys(novosErros).length > 0) {
             return;
         }
 
@@ -66,6 +66,7 @@ export default function CartaForm({ cartaId, carta, busca, foilDisponivel }: Pro
         setEnviando(false);
 
         if (resposta.error) {
+            setErros(resposta.erros ?? {});
             toast.error(resposta.error);
             return;
         }
@@ -91,17 +92,20 @@ export default function CartaForm({ cartaId, carta, busca, foilDisponivel }: Pro
                     max={999}
                     value={quantidade}
                     onChange={(e) => setQuantidade(Number(e.target.value))}
+                    aria-invalid={erros.quantidade ? true : false}
                 />
+                {erros.quantidade && <small className="campo-erro">{erros.quantidade}</small>}
             </label>
 
             <label>
                 País / idioma da carta
-                <select value={pais} onChange={(e) => setPais(e.target.value)}>
+                <select value={pais} onChange={(e) => setPais(e.target.value)} aria-invalid={erros.pais ? true : false}>
                     <option value="" disabled>Escolha...</option>
                     {PAISES.map((p) => (
                         <option key={p} value={p}>{p}</option>
                     ))}
                 </select>
+                {erros.pais && <small className="campo-erro">{erros.pais}</small>}
             </label>
 
             <label>
@@ -113,17 +117,20 @@ export default function CartaForm({ cartaId, carta, busca, foilDisponivel }: Pro
                     placeholder="Ex: 12.50"
                     value={precoPago}
                     onChange={(e) => setPrecoPago(e.target.value)}
+                    aria-invalid={erros.precoPago ? true : false}
                 />
+                {erros.precoPago && <small className="campo-erro">{erros.precoPago}</small>}
             </label>
 
             <label>
                 Estado de conservação
-                <select value={estado} onChange={(e) => setEstado(e.target.value)}>
+                <select value={estado} onChange={(e) => setEstado(e.target.value)} aria-invalid={erros.estado ? true : false}>
                     <option value="" disabled>Escolha...</option>
                     {ESTADOS.map((est) => (
                         <option key={est} value={est}>{est}</option>
                     ))}
                 </select>
+                {erros.estado && <small className="campo-erro">{erros.estado}</small>}
             </label>
 
             <label className="carta-form-check">
