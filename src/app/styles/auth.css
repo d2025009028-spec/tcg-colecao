@@ -60,3 +60,13 @@
     font-weight: bold;
     text-decoration: underline;
 }
+
+.campo-grupo {
+    width: 100%;
+}
+
+.campo-erro {
+    color: #c0392b;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+}
