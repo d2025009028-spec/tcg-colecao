@@ -270,3 +270,18 @@ a.carta-card:hover {
     color: #c0392b;
     font-size: 0.85rem;
 }
+
+.busca select {
+    padding: 0 0.5rem;
+    border: 1px solid #d0d4e4;
+    border-radius: 0.6rem;
+    background: white;
+}
+
+.paginacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
