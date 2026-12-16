@@ -15,11 +15,12 @@ import { CartaColecao, Resposta } from '@/app/libs/tipos';
 interface Props {
     cartaId?: string;
     carta?: CartaColecao;
-    busca?: string;           // o que a pessoa tinha buscado, pra voltar pra mesma busca
+    idioma?: 'pt' | 'en';
+    linkDaBusca?: string;
     foilDisponivel?: boolean;
 }
 
-export default function CartaForm({ cartaId, carta, busca, foilDisponivel }: Props) {
+export default function CartaForm({ cartaId, carta, idioma, linkDaBusca, foilDisponivel }: Props) {
     const router = useRouter();
 
     // se veio carta é editar, então os campos já começam preenchidos
@@ -60,7 +61,7 @@ export default function CartaForm({ cartaId, carta, busca, foilDisponivel }: Pro
         if (carta) {
             resposta = await atualizarCarta(carta.id, dados);
         } else if (cartaId) {
-            resposta = await adicionarCarta(cartaId, dados);
+            resposta = await adicionarCarta(cartaId, dados, idioma);
         }
 
         setEnviando(false);
@@ -79,7 +80,7 @@ export default function CartaForm({ cartaId, carta, busca, foilDisponivel }: Pro
     // pra onde o botão cancelar leva
     let linkCancelar = '/colecao';
     if (!carta) {
-        linkCancelar = `/buscar?nome=${encodeURIComponent(busca ?? '')}`;
+        linkCancelar = linkDaBusca ?? '/buscar';
     }
 
     return (

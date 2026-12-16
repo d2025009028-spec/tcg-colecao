@@ -23,7 +23,7 @@ async function usuarioObrigatorio() {
 
 // ===== CREATE =====
 
-export async function adicionarCarta(cartaId: string, dados: unknown): Promise<Resposta> {
+export async function adicionarCarta(cartaId: string, dados: unknown, idioma?: string): Promise<Resposta> {
     const usuario = await usuarioObrigatorio();
 
     // valida de novo aqui, porque o navegador pode ser burlado
@@ -34,7 +34,7 @@ export async function adicionarCarta(cartaId: string, dados: unknown): Promise<R
 
     // busca a carta na API aqui no servidor
     // assim nome, imagem e raridade não dá pra falsificar
-    const cartaAPI = await buscarCartaPorId(cartaId);
+    const cartaAPI = await buscarCartaPorId(cartaId, idioma === 'en' ? 'en' : 'pt');
     if (!cartaAPI) {
         return { error: 'Carta não encontrada na API' };
     }

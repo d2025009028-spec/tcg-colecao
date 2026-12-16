@@ -1,30 +1,35 @@
-// página de adicionar carta (create): /colecao/adicionar/swsh3-136?nome=furret
+// página de adicionar carta (create): /colecao/adicionar/swsh3-136?nome=furret&idioma=pt&pagina=1
 // [cartaId] na pasta = parte da URL que muda
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
+import { getUsuarioLogado } from '@/app/libs/session';
 import '@/app/styles/colecao.css';
 import { buscarCartaPorId, urlDaImagem } from '@/app/libs/tcgdex';
 import CartaForm from '@/app/ui/carta-form';
 
 interface Props {
     params: Promise<{ cartaId: string }>;
-    searchParams: Promise<{ nome?: string }>;
+    searchParams: Promise<{ nome?: string; idioma?: string; pagina?: string }>;
 }
 
 export default async function AdicionarCartaPage({ params, searchParams }: Props) {
-    const { cartaId } = await params;
-    const { nome } = await searchParams;
+    if (!(await getUsuarioLogado())) {
+        redirect('/login');
+    }
 
-    const carta = await buscarCartaPorId(decodeURIComponent(cartaId));
+    const { cartaId } = await params;
+    const busca = await searchParams;
+    const idioma = busca.idioma === 'en' ? 'en' : 'pt';
+    const pagina = Math.max(1, Math.floor(Number(busca.pagina)) || 1);
+    const nome = busca.nome ?? '';
+
+    const carta = await buscarCartaPorId(decodeURIComponent(cartaId), idioma);
     if (!carta) {
         notFound();
     }
 
-    // o que a pessoa tinha buscado antes, pro "voltar"
-    let busca = '';
-    if (nome) {
-        busca = nome;
-    }
+    // pra voltar pra mesma busca e página
+    const linkDaBusca = `/buscar?nome=${encodeURIComponent(nome)}&idioma=${idioma}&pagina=${pagina}`;
 
     // a API diz se existe versão holo ou reverse
     let foilDisponivel = false;
@@ -34,7 +39,7 @@ export default async function AdicionarCartaPage({ params, searchParams }: Props
 
     return (
         <main className="pagina">
-            <Link href={`/buscar?nome=${encodeURIComponent(busca)}`} className="voltar">
+            <Link href={linkDaBusca} className="voltar">
                 ← Voltar para a busca
             </Link>
             <h1>Adicionar à coleção</h1>
@@ -52,7 +57,7 @@ export default async function AdicionarCartaPage({ params, searchParams }: Props
                         {carta.illustrator && <li><b>Ilustrador:</b> {carta.illustrator}</li>}
                     </ul>
 
-                    <CartaForm cartaId={carta.id} busca={busca} foilDisponivel={foilDisponivel} />
+                    <CartaForm cartaId={carta.id} idioma={idioma} linkDaBusca={linkDaBusca} foilDisponivel={foilDisponivel} />
                 </div>
             </section>
         </main>
