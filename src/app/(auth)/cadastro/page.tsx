@@ -10,12 +10,20 @@ import { CadastroSchema, errosPorCampo } from '@/app/libs/schemas';
 import { createUser } from '@/app/libs/credentials';
 import Campo from '@/app/ui/campo';
 
+function focarPrimeiroErro(formulario: HTMLFormElement, erros: Record<string, string>) {
+    const campo = Object.keys(erros)[0];
+    formulario.querySelector<HTMLInputElement>(`[name="${campo}"]`)?.focus();
+}
+
 export default function CadastroPage() {
     const router = useRouter();
     const [erros, setErros] = useState<Record<string, string>>({});
+    const [enviando, setEnviando] = useState(false);
+
 
     const aoEnviar = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        const formulario = e.currentTarget;
         const form = new FormData(e.currentTarget);
 
         const dados = {
@@ -28,6 +36,7 @@ export default function CadastroPage() {
         //validando no navegador os campos vazios email válido, senha >= 4, senhas iguais
         const resultado = CadastroSchema.safeParse(dados);
         if (!resultado.success) {
+            focarPrimeiroErro(formulario, errosPorCampo(resultado.error));
             setErros(errosPorCampo(resultado.error));
             return;
         }
@@ -35,10 +44,13 @@ export default function CadastroPage() {
         setErros({});
 
         //e manda pro servidor que vai validar de novo pra checar email únicos e gravar no json
+        setEnviando(true);
         const retorno = await createUser(dados);
+        setEnviando(false);
 
         if (retorno.error) {
             if (retorno.erros) {
+                focarPrimeiroErro(formulario, retorno.erros);
                 setErros(retorno.erros);
             } else {
                 toast.error(retorno.error);
@@ -59,7 +71,7 @@ export default function CadastroPage() {
             <Campo icone={passwordIcon} erro={erros.senha} type="password" name="senha" placeholder="Senha" aria-label="Senha" autoComplete="new-password" />
             <Campo icone={passwordIcon} erro={erros.confirmaSenha} type="password" name="confirmaSenha" placeholder="Confirmar senha" aria-label="Confirmar senha" autoComplete="new-password" />
 
-            <button type="submit">Cadastrar</button>
+            <button type="submit" disabled={enviando}>{enviando ? 'Enviando...' : 'Cadastrar'}</button>
 
             <p className="auth-link">
                 Já tem conta? <Link href="/login">Entrar</Link>
