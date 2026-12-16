@@ -253,3 +253,11 @@ a.carta-card:hover {
     gap: 0.6rem;
     margin-top: 0.5rem;
 }
+
+.btn-perigo {
+    border-radius: 0.8rem;
+    border: 2px solid #c62828;
+    background: white;
+    color: #c62828;
+    font-weight: 600;
+}

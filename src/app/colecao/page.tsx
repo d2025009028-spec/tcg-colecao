@@ -4,6 +4,7 @@ import Link from 'next/link';
 import '@/app/styles/colecao.css';
 import { listarMinhaColecao } from '@/app/libs/cartas';
 import { urlDaImagem } from '@/app/libs/tcgdex';
+import RemoverButton from '@/app/ui/remover-btn';
 
 // 150.9 -> "R$ 150,90"
 function formatarPreco(valor: number) {
@@ -59,7 +60,7 @@ export default async function ColecaoPage() {
                         </ul>
                         <div className="acoes">
                             <Link href={`/colecao/${carta.id}/editar`} className="btn-secundario">Editar</Link>
-                            {/* Eduardo o botão de excluir vem aqui */}
+                            <RemoverButton id={carta.id} nome={carta.nome} />
                         </div>
                     </article>
                 ))}

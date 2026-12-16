@@ -129,4 +129,17 @@ export async function atualizarCarta(id: string, dados: unknown): Promise<Respos
 }
 
 // ===== DELETE =====
-// Eduardo coloca aqui a função removerCarta(id: string)
+
+export async function removerCarta(id: string): Promise<Resposta> {
+    const usuario = await usuarioObrigatorio();
+    const todas: CartaColecao[] = await ConexaoBD.retornaBD(ARQUIVO_COLECAO);
+
+    // fica com todas menos a carta com esse id (e desse usuário)
+    const restantes = todas.filter((c) => !(c.id === id && c.userId === usuario.userId));
+    if (restantes.length === todas.length) {
+        return { error: 'Carta não encontrada na sua coleção' };
+    }
+
+    await ConexaoBD.armazenaBD(ARQUIVO_COLECAO, restantes);
+    return { success: true };
+}
