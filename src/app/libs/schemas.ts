@@ -54,3 +54,18 @@ export function mensagemDeErro(erro: z.ZodError): string {
     }
     return Array.from(porCampo.values()).join('. ');
 }
+
+// funcao pra poder devolver a primeira mensagem de erro de cada campo
+export function errosPorCampo(erro: z.ZodError): Record<string, string> {
+  const erros: Record<string, string> = {};
+
+  for (const issue of erro.issues) {
+    const campo = String(issue.path[0] ?? '');
+
+    if (campo && !(campo in erros)) {
+      erros[campo] = issue.message;
+    }
+  }
+
+  return erros;
+}
