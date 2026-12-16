@@ -54,4 +54,7 @@ export interface CartaColecao {
 export interface Resposta {
     success?: boolean;
     error?: string;
+    erros?: Record<string, string>;
 }
+
+

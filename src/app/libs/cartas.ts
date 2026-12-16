@@ -6,7 +6,7 @@
 import { redirect } from 'next/navigation';
 import ConexaoBD from './conexao-bd';
 import { getUsuarioLogado } from './session';
-import { CartaSchema } from './schemas';
+import { CartaSchema, errosPorCampo } from './schemas';
 import { buscarCartaPorId } from './tcgdex';
 import { CartaColecao, Resposta } from './tipos';
 
@@ -29,7 +29,7 @@ export async function adicionarCarta(cartaId: string, dados: unknown): Promise<R
     // valida de novo aqui, porque o navegador pode ser burlado
     const result = CartaSchema.safeParse(dados);
     if (!result.success) {
-        return { error: result.error.issues[0].message };
+        return { error: result.error.issues[0].message, erros: errosPorCampo(result.error) };
     }
 
     // busca a carta na API aqui no servidor
@@ -103,7 +103,7 @@ export async function atualizarCarta(id: string, dados: unknown): Promise<Respos
 
     const result = CartaSchema.safeParse(dados);
     if (!result.success) {
-        return { error: result.error.issues[0].message };
+        return { error: result.error.issues[0].message, erros: errosPorCampo(result.error) };
     }
 
     const todas: CartaColecao[] = await ConexaoBD.retornaBD(ARQUIVO_COLECAO);
