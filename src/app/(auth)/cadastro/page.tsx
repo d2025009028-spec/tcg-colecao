@@ -1,16 +1,18 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import toast from 'react-hot-toast';
 import userIcon from 'public/user.png';
 import passwordIcon from 'public/padlock.png';
-import { CadastroSchema, mensagemDeErro } from '@/app/libs/schemas';
+import { CadastroSchema, errosPorCampo } from '@/app/libs/schemas';
 import { createUser } from '@/app/libs/credentials';
+import Campo from '@/app/ui/campo';
 
 export default function CadastroPage() {
     const router = useRouter();
+    const [erros, setErros] = useState<Record<string, string>>({});
 
     const aoEnviar = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -23,18 +25,24 @@ export default function CadastroPage() {
             confirmaSenha: String(form.get('confirmaSenha') ?? ''),
         };
 
-        // aqui tá validando no navegador os campos vazios, email válido, senha >= 4, senhas iguais
+        //validando no navegador os campos vazios email válido, senha >= 4, senhas iguais
         const resultado = CadastroSchema.safeParse(dados);
         if (!resultado.success) {
-            toast.error(mensagemDeErro(resultado.error));
+            setErros(errosPorCampo(resultado.error));
             return;
         }
+
+        setErros({});
 
         //e manda pro servidor que vai validar de novo pra checar email únicos e gravar no json
         const retorno = await createUser(dados);
 
         if (retorno.error) {
-            toast.error(retorno.error);
+            if (retorno.erros) {
+                setErros(retorno.erros);
+            } else {
+                toast.error(retorno.error);
+            }
             return;
         }
 
@@ -46,25 +54,10 @@ export default function CadastroPage() {
         <form className="auth-form" onSubmit={aoEnviar} noValidate>
             <h2>Criar conta</h2>
 
-            <section className="campo">
-                <Image src={userIcon} alt="" />
-                <input type="text" name="usuario" placeholder="Usuário" aria-label="Usuário" autoComplete="username" />
-            </section>
-
-            <section className="campo">
-                <Image src={userIcon} alt="" />
-                <input type="email" name="email" placeholder="Email" aria-label="Email" autoComplete="email" />
-            </section>
-
-            <section className="campo">
-                <Image src={passwordIcon} alt="" />
-                <input type="password" name="senha" placeholder="Senha" aria-label="Senha" autoComplete="new-password" />
-            </section>
-
-            <section className="campo">
-                <Image src={passwordIcon} alt="" />
-                <input type="password" name="confirmaSenha" placeholder="Confirmar senha" aria-label="Confirmar senha" autoComplete="new-password" />
-            </section>
+            <Campo icone={userIcon} erro={erros.usuario} type="text" name="usuario" placeholder="Usuário" aria-label="Usuário" autoComplete="username" />
+            <Campo icone={userIcon} erro={erros.email} type="email" name="email" placeholder="Email" aria-label="Email" autoComplete="email" />
+            <Campo icone={passwordIcon} erro={erros.senha} type="password" name="senha" placeholder="Senha" aria-label="Senha" autoComplete="new-password" />
+            <Campo icone={passwordIcon} erro={erros.confirmaSenha} type="password" name="confirmaSenha" placeholder="Confirmar senha" aria-label="Confirmar senha" autoComplete="new-password" />
 
             <button type="submit">Cadastrar</button>
 
