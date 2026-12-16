@@ -1,32 +1,48 @@
-'use client'; 
+'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from 'react';
 import toast from 'react-hot-toast';
 import userIcon from 'public/user.png';
 import passwordIcon from 'public/padlock.png';
-import { LoginSchema, mensagemDeErro } from '@/app/libs/schemas';
+import { LoginSchema, errosPorCampo } from '@/app/libs/schemas';
 import { validateCredentials } from '@/app/libs/credentials';
+import Campo from '@/app/ui/campo';
+
+function focarPrimeiroErro(formulario: HTMLFormElement, erros: Record<string, string>) {
+    const campo = Object.keys(erros)[0];
+    formulario.querySelector<HTMLInputElement>(`[name="${campo}"]`)?.focus();
+}
 
 export default function LoginPage() {
+    const [erros, setErros] = useState<Record<string, string>>({});
+    const [enviando, setEnviando] = useState(false);
+
     const aoEnviar = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault(); // isso aqui é pra não deixar a pagina recarregar
-        const form = new FormData(e.currentTarget);
+        e.preventDefault(); // não deixa a página recarregar
+        const formulario = e.currentTarget;
+        const form = new FormData(formulario);
 
         const dados = {
             usuario: String(form.get('usuario') ?? ''),
             senha: String(form.get('senha') ?? ''),
         };
 
-        //valida no zod
+        // valida no zod
         const resultado = LoginSchema.safeParse(dados);
         if (!resultado.success) {
-            toast.error(mensagemDeErro(resultado.error));
+            focarPrimeiroErro(formulario, errosPorCampo(resultado.error));
+            setErros(errosPorCampo(resultado.error));
             return;
         }
 
-        //se tiver tudo certo direciona pra coleção
+        setErros({});
+
+        // se der certo, o servidor já redireciona pra coleção
+        setEnviando(true);
         const retorno = await validateCredentials(dados);
+        setEnviando(false);
+
         if (retorno?.error) toast.error(retorno.error);
     };
 
@@ -34,17 +50,10 @@ export default function LoginPage() {
         <form className="auth-form" onSubmit={aoEnviar} noValidate>
             <h2>Entrar</h2>
 
-            <section className="campo">
-                <Image src={userIcon} alt="" />
-                <input type="text" name="usuario" placeholder="Usuário" aria-label="Usuário" autoComplete="username" />
-            </section>
+            <Campo icone={userIcon} erro={erros.usuario} type="text" name="usuario" placeholder="Usuário" aria-label="Usuário" autoComplete="username" />
+            <Campo icone={passwordIcon} erro={erros.senha} type="password" name="senha" placeholder="Senha" aria-label="Senha" autoComplete="current-password" />
 
-            <section className="campo">
-                <Image src={passwordIcon} alt="" />
-                <input type="password" name="senha" placeholder="Senha" aria-label="Senha" autoComplete="current-password" />
-            </section>
-
-            <button type="submit">Entrar</button>
+            <button type="submit" disabled={enviando}>{enviando ? 'Entrando...' : 'Entrar'}</button>
 
             <p className="auth-link">
                 Não tem conta? <Link href="/cadastro">Cadastre-se</Link>
