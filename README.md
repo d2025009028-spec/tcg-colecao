@@ -1,41 +1,75 @@
+# Minha Coleção TCG
 
+Nosso grupo fez uma aplicação web para colecionar cartas de Pokémon TCG e poder organizar a própria coleção, sabendo quais cartas tem, em que estado elas estão e quanto gastou com elas.
+
+Projeto final de Programação Web.
 
 ## Funcionalidades
 
-- **Autenticação de Usuários:** Cadastro e login com criptografia de senhas (`bcrypt`) e proteção de rotas via sessão JWT (`jose` + Middleware).
-- **Busca Integrada (TCGdex API):** Consulta de cartas por nome diretamente na base da TCGdex, exibindo imagens e raridade sem necessidade de chave de API.
-- **Gerenciamento da Coleção (CRUD):**
-  - Adicionar cartas encontradas na busca à coleção pessoal.
-  - Registrar detalhes específicos: **quantidade** (1 a 999), **país/idioma**, **preço pago**, **acabamento foil** e **estado de conservação** (`M`, `NM`, `SP`, `MP`, `HP`, `D`).
-  - Editar informações ou remover cartas da coleção.
-- **Validação de Formulários:** Validação rigorosa de entradas no cliente e servidor utilizando **Zod**, com feedback visual via notificações (`react-hot-toast`).
+- Cadastro e login, com a mensagem de erro embaixo de cada campo
+- E-mail e nome de usuário únicos
+- Rotas privadas com token JWT guardado em cookie `httpOnly`
+- Busca de cartas em português ou inglês, com paginação
+- Coleção pessoal (CRUD): adicionar, listar, editar e excluir cartas
+- Dados de cada carta: quantidade, país, preço pago, estado de conservação e foil
+- Resumo com total de cartas e valor investido
 
----
+## Telas
 
-## Tecnologias Utilizadas
+### Login
+![Tela de login](docs/login.png)
 
-- **Framework:** [Next.js 15](https://nextjs.org/) (App Router + Turbopack)
-- **Linguagem:** TypeScript & React 19
-- **Estilização:** CSS puro modularizado por domínio (`auth.css`, `colecao.css`, `header.css`)
-- **Segurança & Validação:** `bcrypt`, `jose` (JWT), `zod`
-- **Persistência:** Arquivos JSON locais (`src/db/usuarios-db.json` e `src/db/colecao-db.json`)
-- **API Externa:** [TCGdex API v2](https://tcgdex.dev/)
+### Cadastro
+![Tela de cadastro](docs/cadastro.png)
 
----
+### Busca de cartas
+![Busca de cartas](docs/busca.png)
 
-## Estrutura do Projeto
+### Adicionar carta
+![Formulário da carta](docs/formulario.png)
+
+### Minha coleção
+![Minha coleção](docs/colecao.png)
+
+## Tecnologias
+
+- **Next.js 15** (App Router), no front-end e no back-end
+- **React 19** e **TypeScript**
+- **CSS** puro
+- **Zod** para validação no navegador e no servidor
+- **bcrypt** para criptografar as senhas
+- **jose** para os tokens JWT
+- **react-hot-toast** para os avisos
+- **Arquivos JSON** para guardar os dados
+- **API externa:** [TCGdex](https://tcgdex.dev)
+
+## Como rodar
+
+Precisa do Node.js 20 ou mais recente.
+
+1. Instale as dependências: `npm install`
+2. Copie o arquivo `.env.example` com o nome `.env`
+3. No `.env`, troque o valor de `TOKEN` por um texto aleatório com mais de 32 caracteres
+4. Rode: `npm run dev`
+5. Acesse http://localhost:3000
+
+## Estrutura
 
 ```text
-├── public/                 # Imagens estáticas e fallback de carta sem imagem
-├── src/
-│   ├── app/
-│   │   ├── (auth)/         # Páginas de login e cadastro
-│   │   ├── buscar/         # Busca de cartas na API TCGdex
-│   │   ├── colecao/        # Listagem, adição e edição de cartas da coleção
-│   │   ├── libs/           # Conexão com JSON DB, sessão JWT, schemas Zod e cliente TCGdex
-│   │   ├── styles/         # Arquivos CSS da aplicação
-│   │   └── ui/             # Componentes reutilizáveis (Header, Formulário, Botões)
-│   ├── db/                 # Banco de dados local em JSON
-│   └── middleware.ts       # Proteção de rotas autenticadas
-├── .env.example            # Exemplo de variáveis de ambiente
-└── package.json
+src/
+├── app/
+│   ├── (auth)/      # login e cadastro
+│   ├── buscar/      # busca de cartas
+│   ├── colecao/     # listar, adicionar e editar
+│   ├── libs/        # arquivos JSON, sessão, validações e API
+│   ├── styles/      # CSS
+│   └── ui/          # componentes
+├── db/              # dados em JSON
+└── middleware.ts    # proteção das rotas
+```
+
+## Integrantes
+
+- Cauã Cesar Brandão Gonçalves - [@d2025009028-spec](https://github.com/d2025009028-spec)
+- Davi Henrique Maia Braga - [@DaviHMBraga](https://github.com/DaviHMBraga)
+- Eduardo Antônio dos Santos Silva - [@Eduardo-ASS](https://github.com/Eduardo-ASS)
