@@ -285,3 +285,24 @@ a.carta-card:hover {
     gap: 1rem;
     margin-top: 1.5rem;
 }
+
+.esqueleto {
+    background: #e3e6f0;
+    border-radius: 0.5rem;
+    animation: pulsar 1.2s ease-in-out infinite;
+}
+
+.esqueleto-carta {
+    aspect-ratio: 245 / 342;
+}
+
+.esqueleto-linha {
+    height: 1rem;
+    width: 70%;
+}
+
+@keyframes pulsar {
+    50% {
+        opacity: 0.45;
+    }
+}

@@ -89,9 +89,9 @@ export default async function BuscarPage({ searchParams }: Props) {
 
             {(pagina > 1 || temProxima) && (
                 <nav className="paginacao" aria-label="Páginas">
-                    {pagina > 1 && <Link href={linkDaBusca(pagina - 1)} className="btn-secundario">Anterior</Link>}
+                    {pagina > 1 && <a href={linkDaBusca(pagina - 1)} className="btn-secundario">Anterior</a>}
                     <span>Página {pagina}</span>
-                    {temProxima && <Link href={linkDaBusca(pagina + 1)} className="btn-secundario">Próxima</Link>}
+                    {temProxima && <a href={linkDaBusca(pagina + 1)} className="btn-secundario">Próxima</a>}
                 </nav>
             )}
         </main>
