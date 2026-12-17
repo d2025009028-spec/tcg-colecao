@@ -306,3 +306,15 @@ a.carta-card:hover {
         opacity: 0.45;
     }
 }
+
+.tela-erro {
+    text-align: center;
+}
+
+.erro-imagem {
+    display: block;
+    width: 220px;
+    margin: 0 auto 1rem;
+    border-radius: 16px;
+    image-rendering: pixelated; /* mantém o pixel art nítido */
+}
