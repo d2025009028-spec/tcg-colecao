@@ -318,3 +318,17 @@ a.carta-card:hover {
     border-radius: 16px;
     image-rendering: pixelated; /* mantém o pixel art nítido */
 }
+
+/* ajustando pra tela de celular */
+@media (max-width: 600px) {
+    .busca { flex-wrap: wrap; }
+    .busca input { flex-basis: 100%; }
+    .busca select, .busca button { flex: 1; }
+    .grade { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+    .carta-card { padding: 0.5rem; min-width: 0; }
+    .acoes { flex-direction: column; }
+    .resumo { grid-template-columns: 1fr 1fr; }
+    .resumo div:last-child { grid-column: 1 / -1; }
+    .carta-detalhe { padding: 1rem; }
+    .carta-grande { max-width: 260px; margin: 0 auto; }
+}

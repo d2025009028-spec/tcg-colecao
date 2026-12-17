@@ -41,3 +41,9 @@ header {
     width: auto;
     height: 2.8rem;
 }
+
+/* tela de celular */
+@media (max-width: 600px) {
+    header { flex-wrap: wrap; gap: 0.6rem; padding: 0.6rem 1rem; }
+    .header-nav { order: 3; width: 100%; justify-content: center; }
+}
