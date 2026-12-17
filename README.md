@@ -13,6 +13,8 @@ Projeto final de Programação Web.
 - Coleção pessoal (CRUD): adicionar, listar, editar e excluir cartas
 - Dados de cada carta: quantidade, país, preço pago, estado de conservação e foil
 - Resumo com total de cartas e valor investido
+- Telas de carregamento e de erro, com botão de tentar de novo
+- Layout adaptado para celular
 
 ## Telas
 
@@ -73,3 +75,7 @@ src/
 - Cauã Cesar Brandão Gonçalves - [@d2025009028-spec](https://github.com/d2025009028-spec)
 - Davi Henrique Maia Braga - [@DaviHMBraga](https://github.com/DaviHMBraga)
 - Eduardo Antônio dos Santos Silva - [@Eduardo-ASS](https://github.com/Eduardo-ASS)
+
+## Aviso
+
+Esse é um projeto acadêmico feito por nós fãs, alunos da Unifei, então todos os direitos dos personagens pertencem só a Pokémon Company.
