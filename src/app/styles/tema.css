@@ -1,0 +1,66 @@
+/* inspiracao do site do pokemon e da pokedex */
+
+/* listras lá do fundo */
+body {
+    background: repeating-linear-gradient(135deg, #f4f5f8 0 40px, #ffffff 40px 80px) fixed;
+}
+
+/* cabeçalho branco com aa faixa colorida */
+body header {
+    background: white;
+    color: #313131;
+    border-bottom: 4px solid;
+    border-image: linear-gradient(90deg, #e3350d, #ffcb05, #4dad5b, #30a7d7, #a06be0) 1;
+}
+
+body .header-nav a {
+    color: #313131;
+}
+
+body .header-nav a:hover {
+    color: #e3350d;
+}
+
+body .btn-logout {
+    background: #313131;
+    color: white;
+}
+
+/* barra de busca escura */
+body .busca {
+    background: #313131;
+    padding: 1.2rem;
+    border-radius: 1rem;
+}
+
+body .busca button {
+    background: #ee6b2f;
+    border-color: #ee6b2f;
+}
+
+/* animaçaozinha pra levantar quando o cursor passa */
+body .carta-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+body .carta-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+/* imagem de fundo só aparece no login e no cadastro */
+body .auth-main {
+    min-height: calc(100vh - 3.6rem);
+    background: linear-gradient(rgba(10, 20, 50, 0.45), rgba(10, 20, 50, 0.45)), url('/fundo.jpg') center / cover;
+}
+
+body .auth-main h1 {
+    color: white;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+body .auth-form {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
