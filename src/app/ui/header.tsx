@@ -1,4 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
+import logo from 'public/logo-tcg.webp';
 import '@/app/styles/header.css';
 import { getUsuarioLogado } from '../libs/session';
 import LogoutButton from './logout-btn';
@@ -8,7 +10,12 @@ export default async function Header() {
 
     return (
         <header>
-            <strong>Minha Coleção TCG</strong>
+            {/* no login a logo grande já aparece no meio, então aqui fica o nome */}
+            {usuarioLogado ? (
+                <Image src={logo} alt="Minha Coleção TCG" className="header-logo" priority />
+            ) : (
+                <strong>Minha Coleção TCG</strong>
+            )}
             {usuarioLogado && (
                 <>
                     <nav className="header-nav">

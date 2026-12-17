@@ -36,3 +36,8 @@ header {
 .header-nav a:hover {
     text-decoration: underline;
 }
+
+.header-logo {
+    width: auto;
+    height: 2.8rem;
+}
