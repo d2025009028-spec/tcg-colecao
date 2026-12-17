@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Toaster } from 'react-hot-toast';
 import '@/app/globals.css';
+import '@/app/styles/tema.css';
 import Header from './ui/header';
 
 export const metadata: Metadata = {
